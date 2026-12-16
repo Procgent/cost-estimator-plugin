@@ -17,7 +17,11 @@
 set -u
 
 ROOT="${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
-DATA="${CLAUDE_PLUGIN_DATA:-$HOME/.claude/plugins/data/cost-estimator}"
+# Hooks get CLAUDE_PLUGIN_DATA; a command does not, so /cost-estimator:status passes it as `status <folder>` (an
+# assignment in front of `sh` would no longer match the command's allowed tools). Without either, Claude Code's own
+# folder for this plugin: <plugin>-<marketplace>.
+[ "${1:-}" = status ] && [ -n "${2:-}" ] && CLAUDE_PLUGIN_DATA="$2"
+DATA="${CLAUDE_PLUGIN_DATA:-$HOME/.claude/plugins/data/cost-estimator-cost-estimator}"
 LOG="$DATA/launcher.log"
 LOCK_FILE="$ROOT/scanner.lock"
 mkdir -p "$DATA" 2>/dev/null
@@ -72,9 +76,12 @@ run_scanner() {
 
 hook() {
   if [ -z "$code" ]; then
+    rm -f "$DATA/configured" 2>/dev/null
     log "not configured: no setup value in the plugin's options, managed settings or COST_ESTIMATOR_COLLECTOR_CODE"
     exit 0
   fi
+  # For status, which runs as a command and cannot see the value: where it came from, never the value itself.
+  printf '%s\n' "$from" > "$DATA/configured" 2>/dev/null
   if [ -z "$version" ] || [ -z "$name" ]; then
     log "scanner.lock pins no scanner for $plat"
     exit 0
@@ -143,7 +150,10 @@ fetch() {
 
 status() {
   echo "Cost Estimator collector (Claude Code plugin)"
-  if [ -n "$code" ]; then echo "  Configured    yes ($from)"; else echo "  Configured    no: ask your admin, or set the setup value in /plugin, cost-estimator, options"; fi
+  # A command gets no plugin options (only hooks do), so without the value here, say what the last hook saw.
+  if [ -n "$code" ]; then echo "  Configured    yes ($from)"
+  elif [ -s "$DATA/configured" ]; then echo "  Configured    yes ($(head -n 1 "$DATA/configured"), as the last hook saw it)"
+  else echo "  Configured    no: ask your admin, or set the setup value in /plugin, cost-estimator, options"; fi
   echo "  Pinned        ${version:-none} ($plat)"
   if [ -f "$bin" ]; then echo "  Scanner       downloaded"; else echo "  Scanner       not downloaded yet (it downloads after the next answer)"; fi
   [ -f "$DATA/last-hook" ] && echo "  Last hook     $(cat "$DATA/last-hook")"

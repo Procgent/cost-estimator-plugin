@@ -58,8 +58,10 @@ not asked, run `/plugin configure cost-estimator@cost-estimator`.
 
 ## Check that it works
 
-- In Claude Code, run `/cost-estimator:status`. It shows whether the setup value is set and where it came from, the
-  pinned scanner version, whether the scanner is downloaded, and the collector's own status.
+- In Claude Code, run `/cost-estimator:status` after the first answer. It shows whether the plugin's hooks have the
+  setup value and where it came from (for example `yes (plugin option, as the last hook saw it)`), the pinned scanner
+  version, whether the scanner is downloaded, and when the last hook ran. Claude Code gives the setup value to the
+  plugin's hooks only, so the command reports what the last hook saw.
 - `/status` lists `Enterprise managed settings` when your company's settings reached the laptop. `/plugin` lists
   `cost-estimator`.
 - In the dashboard, Data, Coding-agent collector shows turns a few minutes after the first answer.
