@@ -1,0 +1,11 @@
+{
+  "name": "cost-estimator",
+  "owner": { "name": "Procgent" },
+  "plugins": [
+    {
+      "name": "cost-estimator",
+      "source": "./plugin",
+      "description": "Records which ticket each Claude Code turn worked on, for your company's AI Cost Estimator."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "cost-estimator",
+  "version": "0.13.0",
+  "description": "Records which ticket each Claude Code turn worked on, for your company's AI Cost Estimator. Sends tickets and token counts under keyed pseudonyms; no prompts, code or file paths.",
+  "author": { "name": "Procgent" },
+  "homepage": "https://github.com/Procgent/cost-estimator-plugin",
+  "userConfig": {
+    "collector_code": {
+      "type": "string",
+      "title": "Setup value",
+      "description": "From the dashboard: Data, Coding-agent collector. Leave it empty when your company sets it in managed settings",
+      "sensitive": true
+    },
+    "collector_key": {
+      "type": "string",
+      "title": "Company collector key",
+      "description": "Only if your admin gave you a separate key; a setup value already holds it",
+      "sensitive": true
+    }
+  }
+}

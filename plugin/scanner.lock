@@ -1,0 +1,8 @@
+# The scanner this plugin runs: written by scripts/publish-plugin.sh from the release's SHA256SUMS. Do not edit by hand.
+# The launcher downloads <file> of this version from the company's dashboard and runs it only if its SHA-256 matches.
+version 0.13.0
+windows-x64 cost-estimator-scan-win-x64.exe 7c7e4c6d0b60e81a53f34f493c11c840d11040231cbf2337182b05dfa27fe54c
+macos-arm64 cost-estimator-scan-osx-arm64 5a1b394a69e53b518fc3fd68b81c3b857f8a725374d5adf5d2111fe4a8a03c0e
+macos-x64 cost-estimator-scan-osx-x64 c06e096cee433cd4a6a7a8c05e6d50569424c65dac38911c4e6cb00116d51ab1
+linux-x64 cost-estimator-scan-linux-x64 be4c4ad770fa24742e9e035223fc5103600d7e7222ec6bd895aade98a034f25a
+linux-arm64 cost-estimator-scan-linux-arm64 270688edfae4b15363bc8a0595c60708ab05170eeef71da520d33482037785da
